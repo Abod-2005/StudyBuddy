@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- العنوان -->
+    <title>StudyBuddy</title>
+    
+    <!-- الخط Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- أيقونات -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!--CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>  
+    <!--  الهيدر  -->   
+    <header>
+        <div class="header-content">
+            <!-- اللوجو واسم التطبيق -->
+            <div class="logo">
+                <i class="fas fa-book"></i> StudyBuddy
+            </div>
+            
+            <!-- القائمه للموبايل-->
+            <button class="hamburger" id="hamburger">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!--  شريط التنقل  -->
+    <nav>
+        <ul class="nav-links" id="navLinks">
+            <li><a onclick="showSection(event,'dashboard')" class="nav-link active">📊 لوحة المعلومات</a></li>
+            <li><a onclick="showSection(event,'tasks')" class="nav-link">✅ المهام</a></li>
+            <li><a onclick="showSection(event,'habits')" class="nav-link">💪 العادات</a></li>
+            <li><a onclick="showSection(event,'resources')" class="nav-link">📚 الموارد</a></li>
+            <li><a onclick="showSection(event,'settings')" class="nav-link">⚙️ الإعدادات</a></li>
+        </ul>
+    </nav>
+
+    <!--  المحتوى الرئيسي  -->
+    <main>
+        <!--  قسم لوحة المعلومات  -->
+        <section id="dashboard" class="active">
+            <h2>📊 لوحة المعلومات</h2>
+
+            <!-- شبكة البطاقات الملخصة -->
+            <div class="cards-grid">
+                <!-- مربع المهام المتأخرة -->
+                <div class="card">
+                    <div><i class="fas fa-exclamation-circle" style="color: var(--danger); font-size: 2rem;"></i></div>
+                    <div class="card-label">المهام المتأخرة</div>
+                    <div class="card-value" id="overdueCount">0</div>
+                </div>
+
+                <!-- مربع المهام القريبة -->
+                <div class="card">
+                    <div><i class="fas fa-clock" style="color: var(--warning); font-size: 2rem;"></i></div>
+                    <div class="card-label">المهام القريبة</div>
+                    <div class="card-value" id="soonCount">0</div>
+                </div>
+                
+                <!-- مربع المهام المكتملة -->
+                <div class="card">
+                    <div><i class="fas fa-check-circle" style="color: var(--success); font-size: 2rem;"></i></div>
+                    <div class="card-label">المهام المكتملة</div>
+                    <div class="card-value" id="completedCount">0/0</div>
+                </div>
+                
+                <!-- مربع متوسط العادات -->
+                <div class="card">
+                    <div><i class="fas fa-flame" style="color: var(--danger); font-size: 2rem;"></i></div>
+                    <div class="card-label">متوسط العادات</div>
+                    <div class="card-value" id="habitsAvg">0</div>
+                </div>
+            </div>
+
+            <!-- شريط التقدم -->
+            <div class="card">
+                <h3>نسبة إنجاز المهام</h3>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+                </div>
+                <div style="text-align: center; color: var(--gray);" id="progressText">0%</div>
+            </div>
+
+            <!-- قسم المهمة السريعة -->
+            <div class="card" style="margin-top: 2rem;">
+                <h3>إضافة مهمة سريعة</h3>
+                <input type="text" id="quickTitle" placeholder="عنوان المهمة..." />
+                <button class="btn-primary" style="margin-top: 0.5rem;" onclick="addQuickTask()">
+                    <i class="fas fa-plus"></i> إضافة
+                </button>
+            </div>
+
+            <!-- قسم مهام اليوم -->
+            <div class="card" style="margin-top: 2rem;">
+                <h3>المهام اليوم</h3>
+                <div id="todayList"></div>
+            </div>
+        </section>
+
+        <!--2222222  قسم إدارة المهام  -->
+        <section id="tasks">
+            <h2>✅ إدارة المهام</h2>
+
+            <!-- نموذج إضافة مهمة -->
+            <div class="card" style="margin-bottom: 2rem;">
+                <h3>إضافة مهمة جديدة</h3>
+                
+                <!-- رسائل الخطأ -->
+                <div id="taskFormErrors" style="display: none; margin-bottom: 1rem; padding: 1rem; background: #fee2e2; border-radius: 6px; color: var(--danger);"></div>
+
+                <!-- حقل العنوان -->
+                <div class="form-group">
+                    <label>العنوان *</label>
+                    <input type="text" id="taskTitle" placeholder="أدخل عنوان المهمة" />
+                </div>
+                
+                <!-- حقل الوصف -->
+                <div class="form-group">
+                    <label>الوصف</label>
+                    <textarea id="taskDesc" placeholder="وصف المهمة (اختياري)"></textarea>
+                </div>
+                
+                <!-- صف يحتوي على التاريخ والأولوية -->
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <!-- حقل التاريخ -->
+                    <div class="form-group">
+                        <label>التاريخ *</label>
+                        <input type="date" id="taskDate" />
+                    </div>
+                    
+                    <!-- حقل الأولوية -->
+                    <div class="form-group">
+                        <label>الأولوية</label>
+                        <select id="taskPriority">
+                            <option value="low">منخفضة</option>
+                            <option value="medium" selected>متوسطة</option>
+                            <option value="high">عالية</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <!-- حقل الفئة -->
+                <div class="form-group">
+                    <label>الفئة</label>
+                    <select id="taskCategory">
+                        <option value="">اختر فئة</option>
+                        <option value="دراسة">دراسة</option>
+                        <option value="مشروع">مشروع</option>
+                        <option value="واجب">واجب</option>
+                        <option value="امتحان">امتحان</option>
+                    </select>
+                </div>
+                
+                <!-- زر الإضافة -->
+                <button class="btn-primary" onclick="addTask()">
+                    <i class="fas fa-plus"></i> إضافة المهمة
+                </button>
+            </div>
+
+            <!-- أدوات التحكم للفلترة والترتيب -->
+            <div class="controls">
+                <!-- فلتر الحالة -->
+                <select id="filterStatus" onchange="renderTasks()">
+                    <option value="all">جميع المهام</option>
+                    <option value="active">نشطة فقط</option>
+                    <option value="completed">مكتملة فقط</option>
+                </select>
+                
+                <!-- فلتر الفئة -->
+                <select id="filterCat" onchange="renderTasks()">
+                    <option value="">كل الفئات</option>
+                    <option value="دراسة">دراسة</option>
+                    <option value="مشروع">مشروع</option>
+                    <option value="واجب">واجب</option>
+                    <option value="امتحان">امتحان</option>
+                </select>
+                
+                <!-- ترتيب المهام -->
+                <select id="sortBy" onchange="renderTasks()">
+                    <option value="date">ترتيب حسب التاريخ</option>
+                    <option value="priority">ترتيب حسب الأولوية</option>
+                </select>
+            </div>
+
+            <!-- قائمة المهام  -->
+            <div id="tasksList"></div>
+        </section>
+
+        <!-- 3333333 قسم تتبع العادات  -->
+        <section id="habits">
+            <h2>💪 تتبع العادات</h2>
+
+            <!-- نموذج إضافة عادة -->
+            <div class="card" style="margin-bottom: 2rem;">
+                <h3>إضافة عادة جديدة</h3>
+                
+                <!-- حقل اسم العادة -->
+                <div class="form-group">
+                    <label>اسم العادة *</label>
+                    <input type="text" id="habitName" placeholder="مثال: قراءة يومية" />
+                </div>
+                
+                <!-- حقل الهدف الأسبوعي -->
+                <div class="form-group">
+                    <label>الهدف الأسبوعي *</label>
+                    <select id="habitGoal">
+                        <option value="">اختر</option>
+                        <option value="1">يوم واحد</option>
+                        <option value="2">يومان</option>
+                        <option value="3">3 أيام</option>
+                        <option value="4">4 أيام</option>
+                        <option value="5">5 أيام</option>
+                        <option value="6">6 أيام</option>
+                        <option value="7">أسبوع كامل</option>
+                    </select>
+                </div>
+                
+                <!-- زر الإضافة -->
+                <button class="btn-primary" onclick="addHabit()">
+                    <i class="fas fa-plus"></i> إضافة العادة
+                </button>
+            </div>
+
+            <!-- قائمة العادات (يتم ملؤها بـ JavaScript) -->
+            <div id="habitsList"></div>
+
+            <!-- ملخص الأسبوع -->
+            <div class="card" style="margin-top: 2rem;">
+                <h3>ملخص الأسبوع</h3>
+                <p style="font-size: 1.2rem; margin-top: 1rem;">
+                    <span id="weekSummary">0/0</span> أهداف محققة
+                </p>
+            </div>
+        </section>
+
+        <!-- 3333333 قسم الموارد التعليمية  -->
+        <section id="resources">
+            <h2>📚 الموارد التعليمية</h2>
+
+            <div class="controls" style="margin-bottom: 2rem;">
+                <!-- حقل البحث -->
+                <input type="text" id="resourceSearch" placeholder="ابحث عن موارد..." onkeyup="renderResources()" />
+                
+                <!-- فلتر الفئة -->
+                <select id="resourceCat" onchange="renderResources()">
+                    <option value="">جميع الفئات</option>
+                    <option value="فيديو">فيديو</option>
+                    <option value="مقال">مقال</option>
+                    <option value="كتاب">كتاب</option>
+                    <option value="بودكاست">بودكاست</option>
+                </select>
+
+                <!-- فلتر المفضلة -->
+                <label style="display:flex; align-items:center; gap:0.5rem; cursor:pointer; white-space:nowrap;">
+                    <input type="checkbox" id="favFilter" onchange="renderResources()" style="width:auto;" />
+                    ⭐ المفضلة فقط
+                </label>
+            </div>
+
+            <!-- قائمة الموارد (يتم ملؤها بـ JavaScript) -->
+            <div id="resourcesList"></div>
+        </section>
+
+        <!-- 4444444 قسم الإعدادات  -->
+        <section id="settings">
+            <h2>⚙️ الإعدادات</h2>
+
+            <!-- قسم المظهر -->
+            <div class="card" style="margin-bottom: 2rem;">
+                <h3>المظهر</h3>
+                <div class="toggle-switch">
+                    <label>الوضع الليلي</label>
+                    <!-- زر تبديل الوضع الليلي -->
+                    <label class="switch">
+                        <input type="checkbox" id="darkToggle" onchange="toggleDarkMode()" />
+                        <span class="slider"></span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- قسم البيانات -->
+            <div class="card" style="margin-bottom: 2rem;">
+                <h3>البيانات</h3>
+                <!-- زر إعادة تعيين البيانات -->
+                <button class="btn-danger" onclick="resetData()">
+                    <i class="fas fa-trash"></i> إعادة تعيين البيانات
+                </button>
+            </div>
+
+            <!-- قسم معلومات التطبيق -->
+            <div class="card">
+                <h3>عن التطبيق</h3>
+                <p><strong>StudyBuddy</strong></p>
+                <p >تطبيق ذكي لتنظيم المهام وتتبع العادات الدراسية</p>
+                <p >الإصدار: 1.0.0</p>
+                <p> عبدالرحمن سليم النواتي </p>
+                <p>120230777</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- ملف JavaScript الرئيسي -->
+    <script src="app.js"></script>
+</body>
+</html>

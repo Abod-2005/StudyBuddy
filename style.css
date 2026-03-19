@@ -1,0 +1,642 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* الألوان الأساسية */
+    --primary: #6366f1;      /* اللون الأساسي  */
+    --secondary: #ec4899;    /* اللون الثانوي  */
+    --success: #10b981;      /* لون النجاح */
+    --warning: #f59e0b;      /* لون التحذير  */
+    --danger: #ef4444;       /* لون الخطأ */
+    --light: #f3f4f6;        /* لون فاتح */
+    --dark: #1f2937;         /* لون غامق */
+    --gray: #6b7280;         /* لون رمادي */
+}
+
+/*  body ال*/
+body {
+    font-family: 'Cairo', sans-serif;        /* الخط العربي */
+    background-color: var(--light);          /* اللون الخلفي */
+    color: var(--dark);                      /* لون النص */
+    transition: all 0.3s;                    /* انتقال سلس للتغييرات */
+}
+
+/* الوضع الليلي */
+body.dark-mode {
+    background-color: #1a1a2e;               /* خلفية داكنة */
+    color: #e0e0e0;                          /* نص فاتح */
+}
+
+/*    رأس الصفحة  */
+header {
+    background: linear-gradient(135deg, var(--primary), var(--secondary)); /* تدرج لوني  */
+    color: white;
+    padding: 1.5rem;
+    position: sticky;                        /* يبقى ظاهراً عند التمرير */
+    top: 0;
+    z-index: 100;                            /* فوق باقي العناصر */
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1); /* ظل خفيف */
+}
+
+/* محتوى الهيدر */
+.header-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: right;                 
+    align-items: center;
+    gap: 1rem;
+}
+
+/* اللوجو */
+.logo {
+    font-size: 1.8rem;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* زر القائمه  */
+.hamburger {
+    display: none;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+/*  شريط التنقل  */
+nav {
+    background: white;
+    border-bottom: 2px solid #e5e7eb;
+    position: sticky;
+    top: 70px;                             
+    z-index: 99;
+}
+
+/* الوضع الليلي للـ nav */
+body.dark-mode nav {
+    background: #262641;
+    border-bottom-color: #3a3a52;
+}
+
+/* قائمة الروابط */
+.nav-links {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    list-style: none;
+    justify-content: center;                
+}
+
+/* عناصر القائمة */
+.nav-links li {
+    flex: 1;                              
+}
+
+/* الروابط نفسها */
+.nav-links a {
+    display: block;
+    padding: 1rem;
+    text-decoration: none;
+    color: var(--gray);
+    border-bottom: 3px solid transparent;
+    transition: all 0.3s;
+    text-align: center;
+    cursor: pointer;
+}
+
+/* الوضع الليلي للروابط */
+body.dark-mode .nav-links a {
+    color: #b0b0b0;
+}
+
+/* عند التمرير فوق الرابط */
+.nav-links a:hover {
+    color: var(--primary);
+    background: var(--light);
+}
+
+/* التمرير في الوضع الليلي */
+body.dark-mode .nav-links a:hover {
+    background: #3a3a52;
+}
+
+/* الرابط النشط (المختار) */
+.nav-links a.active {
+    color: var(--primary);
+    border-bottom-color: var(--primary);
+    font-weight: 600;
+}
+
+/*   المحتوى الرئيسي  */
+main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+    text-align: center;                      /* توسيط المحتوى */
+}
+
+/* الأقسام (مخفية افتراضياً) */
+section {
+    display: none;
+}
+
+/* القسم النشط (المعروض) */
+section.active {
+    display: block;
+    animation: fadeIn 0.3s;                  /* تأثير التلاشي عند الظهور */
+}
+
+/* تأثير التلاشي */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* العناوين الرئيسية */
+h2 {
+    margin-bottom: 1.5rem;
+    color: var(--primary);
+    font-size: 1.8rem;
+}
+
+/*  البطاقات  */
+/* شبكة البطاقات */
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* توزيع تفاعلي */
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+/* البطاقة الواحدة */
+.card {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    transition: transform 0.3s;              /* انتقال عند التمرير */
+}
+
+/* البطاقة في الوضع الليلي */
+body.dark-mode .card {
+    background: #262641;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+
+/* عند التمرير فوق البطاقة */
+.card:hover {
+    transform: translateY(-5px);             /* رفع البطاقة قليلاً */
+}
+
+/* قيمة البطاقة  */
+.card-value {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: var(--primary);
+    margin: 0.5rem 0;
+}
+
+/* وصف البطاقة */
+.card-label {
+    font-size: 0.9rem;
+    color: var(--gray);
+}
+
+/*  النماذج  */
+/* مجموعة النموذج */
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+/* التسميات */
+label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+}
+
+/* حقول الإدخال والاختيار */
+input, textarea, select {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 1rem;
+}
+
+/* حقول في الوضع الليلي */
+body.dark-mode input,
+body.dark-mode textarea,
+body.dark-mode select {
+    background: #3a3a52;
+    border-color: #555;
+    color: #e0e0e0;
+}
+
+/* عند التركيز على الحقل */
+input:focus, textarea:focus, select:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+/*   الأزرار  */
+button {
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: 'Cairo', sans-serif;
+    font-weight: 500;
+    transition: all 0.3s;
+}
+
+/* زر أساسي */
+.btn-primary {
+    background: var(--primary);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #4f46e5;
+}
+
+/* زر خطر */
+.btn-danger {
+    background: var(--danger);
+    color: white;
+}
+
+.btn-danger:hover {
+    background: #dc2626;
+}
+
+/* زر نجاح */
+.btn-success {
+    background: var(--success);
+    color: white;
+}
+
+/* زر صغير */
+.btn-sm {
+    padding: 0.5rem 1rem;
+    font-size: 0.85rem;
+}
+
+/* زر تحذير */
+.btn-warning {
+    background: var(--warning);
+    color: white;
+}
+
+.btn-warning:hover {
+    background: #d97706;
+}
+
+/*  شريط التقدم  */
+/* الشريط الخارجي */
+.progress-bar {
+    width: 100%;
+    height: 10px;
+    background: #e5e7eb;
+    border-radius: 5px;
+    overflow: hidden;
+    margin: 1rem 0;
+}
+
+/* الوضع الليلي */
+body.dark-mode .progress-bar {
+    background: #3a3a52;
+}
+
+/* الجزء المملوء من الشريط */
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), var(--secondary)); /* تدرج لوني */
+    transition: width 0.3s;
+}
+
+/*  الجداول  */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+}
+
+/* رأس الجدول */
+table thead {
+    background: #f3f4f6;
+}
+
+/* رأس الجدول في الوضع الليلي */
+body.dark-mode table thead {
+    background: #3a3a52;
+}
+
+/* الخلايا */
+table th, table td {
+    padding: 1rem;
+    text-align: right;                       /* محاذاة النص لليمين (للعربية) */
+    border-bottom: 1px solid #e5e7eb;
+}
+
+/* خطوط الجدول في الوضع الليلي */
+body.dark-mode table td {
+    border-bottom-color: #3a3a52;
+}
+
+/*  العادات  */
+/* بطاقة العادة */
+.habit-card {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+}
+
+/* البطاقة في الوضع الليلي */
+body.dark-mode .habit-card {
+    background: #262641;
+}
+
+/* شبكة أيام الأسبوع */
+.habit-days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr); /* 7 أعمدة لـ 7 أيام */
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+
+/* زر اليوم */
+.day-btn {
+    padding: 0.75rem;
+    border: 2px solid #d1d5db;
+    border-radius: 6px;
+    background: white;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s;
+}
+
+/* زر اليوم في الوضع الليلي */
+body.dark-mode .day-btn {
+    background: #3a3a52;
+    border-color: #555;
+    color: #e0e0e0;
+}
+
+/* اليوم المكتمل (نشط) */
+.day-btn.active {
+    background: var(--success);
+    color: white;
+    border-color: var(--success);
+}
+
+/*  الموارد  */
+/* عنصر المورد */
+.resource-item {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+/* العنصر في الوضع الليلي */
+body.dark-mode .resource-item {
+    background: #262641;
+}
+
+/* محتوى المورد */
+.resource-content {
+    flex: 1;
+}
+
+/* فئة المورد  */
+.resource-category {
+    display: inline-block;
+    background: var(--primary);
+    color: white;
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    margin-bottom: 0.5rem;
+}
+
+/* زر النجمة */
+.star-btn {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: #d1d5db;
+}
+
+/* النجمة المضافة للمفضلة */
+.star-btn.favorited {
+    color: var(--warning);
+}
+
+/*   أدوات التحكم  */
+.controls {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;                        /* تغليف على أجهزة صغيرة */
+}
+
+.controls select {
+    flex: 1;
+    min-width: 150px;
+}
+
+/* زر التبديل  */
+.toggle-switch {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+/* الـ Switch */
+.switch {
+    position: relative;
+    width: 50px;
+    height: 24px;
+}
+
+/* الـ Checkbox المخفي */
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+/* الـ Slider */
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc;
+    border-radius: 24px;
+    transition: 0.3s;
+}
+
+/* الدائرة البيضاء على الـ Slider */
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 18px;
+    width: 18px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    border-radius: 50%;
+    transition: 0.3s;
+}
+
+/* عندما يكون مفعلاً */
+input:checked + .slider {
+    background-color: var(--primary);
+}
+
+/* حركة الدائرة عند التفعيل */
+input:checked + .slider:before {
+    transform: translateX(26px);
+}
+
+/*   الإجراءات  */
+.actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+/* رسائل الخطأ  */
+#taskFormErrors {
+    display: none;
+    background: #fee2e2;
+    border: 1px solid #fecaca;
+    color: var(--danger);
+    padding: 1rem;
+    border-radius: 6px;
+    margin-bottom: 1rem;
+}
+
+/* الوضع الليلي للأخطاء */
+body.dark-mode #taskFormErrors {
+    background: rgba(239, 68, 68, 0.1);
+    border-color: rgba(239, 68, 68, 0.3);
+}
+
+/* رسالة الخطأ الواحدة */
+#taskFormErrors div {
+    margin-bottom: 0.5rem;
+    font-size: 0.95rem;
+}
+
+#taskFormErrors div:last-child {
+    margin-bottom: 0;
+}
+
+/* Toast رسالة النجاح */
+#toast {
+    position: fixed;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: var(--success);
+    color: white;
+    padding: 0.75rem 1.5rem;
+    border-radius: 25px;
+    font-weight: 600;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    transition: transform 0.3s ease;
+    z-index: 9999;
+    opacity: 0;
+}
+#toast.show {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+}
+
+/* زر اليوم تحسين العرض */
+.day-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    line-height: 1.2;
+}
+.fa-spinner {
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/*لجميع الاجهزه التصميم المتجاوب  */
+@media (max-width: 768px) {
+    /* عرض الهامبرغر على الموبايل */
+    .hamburger {
+        display: block;
+    }
+
+    /* القائمة تظهر عند الضغط على الهامبرغر */
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 140px;
+        right: 0;
+        left: 0;
+        background: white;
+        border-bottom: 2px solid #e5e7eb;
+    }
+
+    /* القائمة في الوضع الليلي */
+    body.dark-mode .nav-links {
+        background: #262641;
+    }
+
+    /* القائمة عندما تكون مفعلة */
+    .nav-links.show {
+        display: flex;
+    }
+
+    /* البطاقات على خط واحد */
+    .cards-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* أدوات التحكم في عمود */
+    .controls {
+        flex-direction: column;
+    }
+
+    .controls select {
+        min-width: auto;
+    }
+
+    /* الجدول على الموبايل */
+    table {
+        font-size: 0.9rem;
+    }
+
+    table th, table td {
+        padding: 0.75rem;
+    }
+}

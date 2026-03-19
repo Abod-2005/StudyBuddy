@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "title": "أساسيات JavaScript - MDN Web Docs",
+    "category": "مقال",
+    "link": "https://developer.mozilla.org/ar/docs/Web/JavaScript/Guide",
+    "description": "دليل شامل لتعلم JavaScript من الأساسيات"
+  },
+  {
+    "id": 2,
+    "title": "HTML و CSS - W3Schools",
+    "category": "مقال",
+    "link": "https://www.w3schools.com/",
+    "description": "مرجع تفاعلي لتعلم HTML و CSS"
+  },
+  {
+    "id": 3,
+    "title": "تطوير الويب - Udemy",
+    "category": "فيديو",
+    "link": "https://www.udemy.com/",
+    "description": "دورات متقدمة في تطوير الويب الحديث"
+  },
+  {
+    "id": 4,
+    "title": "React للمبتدئين - YouTube",
+    "category": "فيديو",
+    "link": "https://www.youtube.com/results?search_query=react+tutorial",
+    "description": "سلسلة فيديوهات تعليمية شاملة عن React"
+  },
+  {
+    "id": 5,
+    "title": "البودكاست التقني - Tech Talk Daily",
+    "category": "بودكاست",
+    "link": "https://podcasts.google.com/",
+    "description": "حلقات نقاشية يومية عن أحدث التقنيات"
+  },
+  {
+    "id": 6,
+    "title": "كتاب Eloquent JavaScript",
+    "category": "كتاب",
+    "link": "https://eloquentjavascript.net/",
+    "description": "كتاب مجاني شامل لتعلم JavaScript بعمق"
+  },
+  {
+    "id": 7,
+    "title": "كتاب You Don't Know JS",
+    "category": "كتاب",
+    "link": "https://github.com/getify/You-Dont-Know-JS",
+    "description": "سلسلة كتب متقدمة عن JavaScript"
+  },
+  {
+    "id": 8,
+    "title": "فيديو: CSS Grid Layout",
+    "category": "فيديو",
+    "link": "https://www.youtube.com/results?search_query=css+grid",
+    "description": "شرح مفصل لنظام CSS Grid الحديث"
+  },
+  {
+    "id": 9,
+    "title": "مقال: Web Performance Tips",
+    "category": "مقال",
+    "link": "https://web.dev/performance/",
+    "description": "نصائح لتحسين أداء مواقع الويب"
+  },
+  {
+    "id": 10,
+    "title": "بودكاست: JavaScript Jabber",
+    "category": "بودكاست",
+    "link": "https://javascriptjabber.com/",
+    "description": "نقاشات متعمقة حول JavaScript و التطوير"
+  }
+]
